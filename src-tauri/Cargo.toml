@@ -1,0 +1,25 @@
+[package]
+name = "qcth"
+version = "31.35.0"
+edition = "2021"
+
+[lib]
+name = "qcth_lib"
+crate-type = ["lib", "cdylib", "staticlib"]
+
+[[bin]]
+name = "qcth"
+path = "src/main.rs"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-updater = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["time"] }
+reqwest = { version = "0.12", features = ["blocking"] }
+dirs = "5"
+url = "2"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
